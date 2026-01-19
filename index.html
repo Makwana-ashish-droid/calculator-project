@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unified Mentor Chat App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app-container">
+        <div id="login-screen" class="screen">
+            <h2>Join Chat</h2>
+            <input type="text" id="username-input" placeholder="Enter Username..." required>
+            <button onclick="joinChat()">Join</button>
+        </div>
+
+        <div id="chat-screen" class="screen hidden">
+            <header>
+                <h3 id="current-room-name">Lobby</h3>
+                <button onclick="leaveChat()">Leave</button>
+            </header>
+            
+            <div class="chat-body">
+                <aside id="room-list">
+                    <h4>Rooms</h4>
+                    <ul id="rooms">
+                        <li onclick="switchRoom('General')">General</li>
+                        <li onclick="switchRoom('Tech')">Tech</li>
+                    </ul>
+                    <input type="text" id="new-room-input" placeholder="New room name...">
+                    <button onclick="createRoom()">+ Create Room</button>
+                </aside>
+
+                <main id="chat-window">
+                    <div id="messages"></div>
+                    <form id="message-form">
+                        <input type="text" id="msg-input" placeholder="Type a message (use *bold* or _italic_)..." autocomplete="on">
+                        <button type="submit">Send</button>
+                    </form>
+                </main>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
